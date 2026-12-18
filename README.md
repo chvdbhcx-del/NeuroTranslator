@@ -1,98 +1,59 @@
-# NeuroTranslator
+<p align="right"><b>Русский</b> · <a href="README.en.md">English</a></p>
 
-## Быстрая установка / Quick install
+<h1 align="center">NeuroTranslator</h1>
 
-**Готовый бинарник (Windows):** скачайте `neurotranslator.exe` со страницы
-[Releases](https://github.com/chvdbhcx-del/NeuroTranslator/releases) — распаковка/установка не нужны,
-просто запустите:
+<p align="center"><b>Все ваши модели NeuroTranslator под одной командой.</b><br>
+Скачивание и проверка моделей по SHA-256 и выгрузка в S3 или Google Drive.</p>
 
-```powershell
-.\neurotranslator.exe --help
-.\neurotranslator.exe download scripts\models.json.sample
-```
+<p align="center">
+<a href="https://github.com/chvdbhcx-del/NeuroTranslator/releases"><img src="https://img.shields.io/badge/%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-%D0%B2%20%D1%80%D0%B5%D0%BB%D0%B8%D0%B7%D0%B0%D1%85-2ea043?labelColor=3a3f47" alt="Версия в релизах"></a>
+<img src="https://img.shields.io/badge/Windows-exe-0078d4?labelColor=3a3f47" alt="Windows, exe">
+<img src="https://img.shields.io/badge/Python-3.8%2B-3776ab?labelColor=3a3f47" alt="Python 3.8+">
+<img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-%D0%BD%D0%B5%20%D1%83%D0%BA%D0%B0%D0%B7%D0%B0%D0%BD%D0%B0-6e7681?labelColor=3a3f47" alt="Лицензия не указана">
+</p>
 
-Бинарник собирается автоматически в GitHub Actions (см. `.github/workflows/build.yml`)
-и прикладывается к каждому релизу и к артефактам сборки.
+<p align="center">
+<a href="#скачать"><b>Скачать: Windows, Python</b></a>
+</p>
 
-**Установка одной строкой из исходников:**
+<p align="center">
+<a href="#возможности">Возможности</a> · <a href="#ограничения">Ограничения</a> · <a href="#лицензия">Лицензия</a>
+</p>
 
-Linux / macOS:
+## Скачать
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/chvdbhcx-del/NeuroTranslator/main/install.sh | bash
-```
+| | Что | Файл | Версия |
+|---|---|---|---|
+| **Windows** | Windows, готовая программа, установка не нужна | [Скачать](https://github.com/chvdbhcx-del/NeuroTranslator/releases) | в релизах |
+| **Python** | Python 3.8+, команда `neurotranslator` через `pipx` или `pip` | `pipx install git+https://github.com/chvdbhcx-del/NeuroTranslator.git` | всегда свежая |
 
-Windows PowerShell:
+Старые сборки: [все релизы](https://github.com/chvdbhcx-del/NeuroTranslator/releases).
 
-```powershell
-irm https://raw.githubusercontent.com/chvdbhcx-del/NeuroTranslator/main/install.ps1 | iex
-```
+## Кому это нужно
 
-**Через pip / pipx** (нужен только Python 3.8+):
+Тем, кто работает с моделями NeuroTranslator: скачивает их списком, проверяет целостность по SHA-256 и выкладывает в S3 или Google Drive одной командой.
 
-```bash
-pipx install git+https://github.com/chvdbhcx-del/NeuroTranslator.git
-# или
-pip install git+https://github.com/chvdbhcx-del/NeuroTranslator.git
-```
+## Возможности
 
-После установки доступна команда `neurotranslator`:
+`neurotranslator` — командная строка поверх набора скриптов для установки зависимостей, скачивания и проверки моделей. Использует только стандартную библиотеку Python.
 
-```bash
-neurotranslator --help
-neurotranslator download scripts/models.json.sample   # скачать и проверить модели
-neurotranslator checksums --models-dir models          # посчитать SHA-256
-neurotranslator list scripts/models.json.sample        # показать список моделей
-```
+| Скачивание | Проверка | Выгрузка |
+|---|---|---|
+| Команда `download` скачивает модели по списку и проверяет их | Команда `checksums` считает SHA-256, `list` показывает список моделей | Загрузка в S3 (AWS CLI) или в Google Drive (rclone) |
 
-> Примечание: `neurotranslator` — CLI-обёртка (только стандартная библиотека Python)
-> над скриптами из `scripts/`. Отдельного Android-приложения в репозитории нет,
-> поэтому `.apk` не собирается; для десктопа поставляется `.exe`.
+Скрипты есть в двух вариантах: Bash для Linux и macOS, PowerShell для Windows.
 
----
+## Ограничения
 
-## О проекте
+<details>
+<summary>Что важно знать до начала работы</summary>
 
-NeuroTranslator — набор скриптов для установки зависимостей, скачивания и проверки моделей (SHA-256), выгрузки в S3 или Google Drive.
+- Отдельного приложения для Android нет, поэтому `.apk` не выпускается.
+- Для скриптов нужны Python 3, curl или wget, jq и unzip. Для выгрузки по желанию — AWS CLI и rclone.
+- На странице релизов пока нет готового выпуска, поэтому `.exe` может быть недоступен.
 
-В репозитории пары скриптов Bash (.sh) и PowerShell (.ps1). Отдельного runtime нет.
+</details>
 
-## Требования
+## Лицензия
 
-- Python 3 (venv)
-- curl или wget; jq для JSON; unzip
-- Опционально: AWS CLI, rclone
-
-## Установка
-
-```bash
-git clone https://github.com/chvdbhcx-del/NeuroTranslator.git
-cd NeuroTranslator
-python3 -m venv venv
-source venv/bin/activate
-./scripts/install_deps.sh
-```
-
-Windows PowerShell: активируйте venv, затем scripts\install_deps.ps1
-
-## Скачивание моделей
-
-```bash
-./scripts/download_models.sh scripts/models.json.sample
-```
-
-Архивы в models/. Пример: scripts/models.json.sample
-
-## Управление моделями
-
-- Контрольные суммы: ./scripts/compute_checksums.sh models models.json
-- S3: ./scripts/upload_to_s3.sh <bucket> [models_dir]
-- Google Drive: ./scripts/upload_to_gdrive.sh <remote> <path> [models_dir]
-
-## Структура scripts/
-
-- install_deps.(sh|ps1)
-- download_models.(sh|ps1), models.json.sample
-- compute_checksums.(sh|ps1)
-- upload_to_s3.(sh|ps1), upload_to_gdrive.(sh|ps1)
-
+Лицензия пока не указана.
